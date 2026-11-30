@@ -86,6 +86,19 @@ function fAjustarLimitesMaximos() {
         grid.style.maxWidth = maxPixeles + 'px'
         grid.style.maxHeight = maxPixeles + 'px'
     }
+
+    // number_ajusteGrid -> AjustesGridController
+    // Si `valorActual` tiene un valor mayor al valor (maximo de la celda) que se ha calculado previamente
+    // se actualiza/fuerza a que se ponga de forma correcta visualmente
+    const valorActual = parseInt(number_ajusteGrid.value, 10)
+    if (!isNaN(valorActual) && valorActual > maxCeldasCalculadas) {
+        number_ajusteGrid.value = maxCeldasCalculadas
+        range_ajusteGrid.value = maxCeldasCalculadas
+
+        document.documentElement.style.setProperty('--grid-size', maxCeldasCalculadas)
+        
+        fDibujarRejilla(maxCeldasCalculadas)
+    }
 }
 
 
